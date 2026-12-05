@@ -5,12 +5,12 @@ import { SelectField, fieldSetter } from '@/components/tutor/fields.jsx'
 import DropzoneField from '@/components/tutor/DropzoneField.jsx'
 import SubmitButton from '@/components/tutor/SubmitButton.jsx'
 import SuccessModal from '@/components/tutor/SuccessModal.jsx'
-import { emptyMaterial, filledMaterial, formOptions, groupOptions, topicOptions, tutorHome } from '@/data/tutor.js'
+import { emptyMaterial, existingNotes, filledMaterial, formOptions, groupOptions, topicOptions, tutorHome } from '@/data/tutor.js'
 
 // `editing` opens the screen with the selections of already uploaded materials.
 export default function UploadNotesPage({ editing = false }) {
   const [values, setValues] = useState(editing ? filledMaterial : emptyMaterial)
-  const [files, setFiles] = useState([])
+  const [files, setFiles] = useState(editing ? existingNotes : [])
   const [saved, setSaved] = useState(false)
   const set = fieldSetter(setValues)
 

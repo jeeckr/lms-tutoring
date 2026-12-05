@@ -6,10 +6,10 @@ export default function ManageClassPanel() {
   return (
     <section>
       <SectionHeading icon="/assets/icons/calendar.svg" title="Manage Class" hint="Choose an action to begin" />
-      <div className="grid grid-cols-12 gap-10 bg-gray-990 rounded-[21px] p-8">
+      <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10 bg-gray-990 rounded-[21px] p-8">
         {manageActions.map((action) => (
           <div key={action.key} className="col-span-12 lg:col-span-4">
-            <Link to={action.to} className="bg-gray-700 rounded-[21px] p-5 flex flex-col items-center gap-5 shadow-1">
+            <Link to={action.to} className="h-full bg-gray-700 hover:bg-[#2f2f2f] transition rounded-[21px] p-5 flex flex-col items-center gap-5 shadow-1">
               <div className="bg-gray-50 rounded-full w-[92px] h-[92px] flex items-center justify-center">
                 <img src={action.icon} alt="" className="size-10 text-black" />
               </div>

@@ -5,11 +5,20 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SearchableDataTable from '@/components/admin/SearchableDataTable.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { tutors } from '@/data/admin.js'
+import { dashboardStats, tutors } from '@/data/admin.js'
 
 const COLUMNS = [
   { header: 'No', render: (_row, i) => i + 1 },
-  { header: 'Name', key: 'name' },
+  {
+    header: 'Name',
+    key: 'name',
+    render: (row) => (
+      <span className="flex items-center gap-3 min-w-[200px]">
+        <img src={row.photo} alt="" className="size-9 shrink-0 rounded-full bg-white object-cover object-top" />
+        <span>{row.name}</span>
+      </span>
+    ),
+  },
   { header: 'Email', key: 'email' },
   { header: 'Total Subject', key: 'totalSubjects' },
   { header: 'Replay Compliance', key: 'replayCompliance' },
@@ -32,12 +41,12 @@ export default function TutorList() {
       <PageHeading title="User Management">
         <ListToolbar
           title="Tutor Lists"
-          count="1,234 Tutor"
+          count={`${dashboardStats.tutors} Tutors`}
           actionLabel="Add New Tutor"
           actionTo="/admin/users/tutors/new"
         />
       </PageHeading>
-      <SearchableDataTable columns={COLUMNS} rows={tutors} />
+      <SearchableDataTable columns={COLUMNS} rows={tutors} filterKey="status" filterLabel="Filter by status" />
     </AdminLayout>
   )
 }

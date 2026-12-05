@@ -81,7 +81,7 @@ export default function BasicProfileForm() {
           <div className="w-full flex items-center gap-3 pt-4">
             <button
               type="submit"
-              className="w-auto inline-flex justify-center items-center space-x-2 text-sm bg-white text-black border border-zinc-300 rounded-full px-10 py-3"
+              className="w-auto inline-flex justify-center items-center space-x-2 text-sm bg-white text-black border border-zinc-300 rounded-full px-10 py-3 cursor-pointer transition hover:bg-zinc-200"
             >
               <span>Save Change</span>
             </button>

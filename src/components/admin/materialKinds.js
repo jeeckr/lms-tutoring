@@ -3,7 +3,7 @@ export const MATERIAL_KINDS = {
   replay: {
     path: '/admin/study-materials/replay-video',
     listTitle: 'Replay Video Lists',
-    countLabel: '1,234  Replay',
+    unit: 'Replays',
     uploadColumn: 'Total Replay Upload',
     countKey: 'replayCount',
     detailTitle: 'View Replay Video',
@@ -14,7 +14,7 @@ export const MATERIAL_KINDS = {
   notes: {
     path: '/admin/study-materials/notes',
     listTitle: 'Notes & Materials Lists',
-    countLabel: '1,234 Notes & Materials',
+    unit: 'Notes & Materials',
     uploadColumn: 'Total Notes & Materials Upload',
     countKey: 'notesCount',
     detailTitle: 'View Notes & Materials',

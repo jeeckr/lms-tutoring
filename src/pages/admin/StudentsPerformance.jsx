@@ -5,7 +5,7 @@ import ListToolbar from '@/components/admin/ListToolbar.jsx'
 import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SearchableDataTable from '@/components/admin/SearchableDataTable.jsx'
-import { studentsPerformance } from '@/data/admin.js'
+import { dashboardStats, studentsPerformance } from '@/data/admin.js'
 
 const COLUMNS = [
   { header: 'No', render: (_row, i) => i + 1 },
@@ -15,7 +15,7 @@ const COLUMNS = [
     render: (row) => (
       <>
         {row.parentName}
-        <p className="text-[#4E4B4B]">{row.parentEmail}</p>
+        <p className="text-[#8a8a8a]">{row.parentEmail}</p>
       </>
     ),
   },
@@ -26,9 +26,9 @@ const COLUMNS = [
   { header: 'Last Active', key: 'lastActive' },
   {
     header: 'Action',
-    render: () => (
+    render: (row) => (
       <RowActions>
-        <IconAction icon="eye" label="View" to="/admin/users/students/1" />
+        <IconAction icon="eye" label="View" to={`/admin/users/students/${row.studentId}`} />
       </RowActions>
     ),
   },
@@ -38,9 +38,9 @@ export default function StudentsPerformance() {
   return (
     <AdminLayout>
       <PageHeading title="Students Performance">
-        <ListToolbar title="Student Lists" count="1,234 student" />
+        <ListToolbar title="Student Lists" count={`${dashboardStats.students} Students`} />
       </PageHeading>
-      <SearchableDataTable columns={COLUMNS} rows={studentsPerformance} />
+      <SearchableDataTable columns={COLUMNS} rows={studentsPerformance} filterKey="subject" filterLabel="Filter by subject" />
     </AdminLayout>
   )
 }

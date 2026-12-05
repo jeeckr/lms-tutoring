@@ -13,9 +13,9 @@ export default function ProfileCard({ title, children }) {
 }
 
 // Avatar on the left, label/value fields on the right, optional footer under a divider.
-export function ProfileSection({ icon, label, footer, children }) {
+export function ProfileSection({ icon, image, label, footer, children }) {
   return (
-    <div className="grid grid-cols-7 gap-5 p-5">
+    <div className="grid grid-cols-7 gap-5 p-5 lg:p-7">
       {label && (
         <div className="col-span-7">
           <div className="rounded-[12px] bg-gray-925 py-3 px-8">
@@ -24,11 +24,15 @@ export function ProfileSection({ icon, label, footer, children }) {
         </div>
       )}
       <div className="col-span-7 lg:col-span-1 flex items-center justify-center">
-        <div className="bg-gray-50 rounded-full w-[109px] h-[109px] flex items-center justify-center">
-          <img src={`/assets/icons/${icon}.svg`} alt="" className="w-10 text-black" />
+        <div className="bg-gray-50 rounded-full w-[109px] h-[109px] shrink-0 overflow-hidden flex items-center justify-center">
+          {image ? (
+            <img src={image} alt="" className="w-full h-full object-cover object-top" />
+          ) : (
+            <img src={`/assets/icons/${icon}.svg`} alt="" className="w-10 text-black" />
+          )}
         </div>
       </div>
-      <div className="col-span-7 lg:col-span-6">
+      <div className="col-span-7 lg:col-span-6 min-w-0">
         <div className="grid grid-cols-2 gap-5">{children}</div>
       </div>
       {footer && (
@@ -47,16 +51,16 @@ export function ProfileField({ label, wide = false, action, children }) {
   if (action) {
     return (
       <div className={`col-span-2 ${wide ? '' : 'lg:col-span-1'} flex items-center justify-between gap-3`}>
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0 break-words">
           <span className="text-gray-200">{label}</span>
           {value}
         </div>
-        {action}
+        <div className="shrink-0">{action}</div>
       </div>
     )
   }
   return (
-    <div className={`col-span-2 ${wide ? '' : 'lg:col-span-1'} flex flex-col`}>
+    <div className={`col-span-2 ${wide ? '' : 'lg:col-span-1'} flex flex-col min-w-0 break-words`}>
       <span className="text-gray-200">{label}</span>
       {value}
     </div>

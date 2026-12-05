@@ -5,12 +5,12 @@ import { InputField, SelectField, fieldSetter } from '@/components/tutor/fields.
 import DropzoneField from '@/components/tutor/DropzoneField.jsx'
 import SubmitButton from '@/components/tutor/SubmitButton.jsx'
 import SuccessModal from '@/components/tutor/SuccessModal.jsx'
-import { emptySchedule, filledSchedule, formOptions, groupOptions, tutorHome } from '@/data/tutor.js'
+import { emptySchedule, existingScheduleFiles, filledSchedule, formOptions, groupOptions, tutorHome } from '@/data/tutor.js'
 
 // `editing` opens the screen with the details of an already scheduled class.
 export default function ScheduleClassPage({ editing = false }) {
   const [values, setValues] = useState(editing ? filledSchedule : emptySchedule)
-  const [files, setFiles] = useState([])
+  const [files, setFiles] = useState(editing ? existingScheduleFiles : [])
   const [saved, setSaved] = useState(false)
   const set = fieldSetter(setValues)
 

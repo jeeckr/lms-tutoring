@@ -42,7 +42,7 @@ function AnswerRow({ answer, index, canRemove, onChange, onToggle, onRemove }) {
                 type="button"
                 onClick={onRemove}
                 aria-label={`Remove answer ${index + 1}`}
-                className="bg-white rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"
+                className="bg-white hover:bg-gray-200 rounded-full size-8 shrink-0 flex items-center justify-center cursor-pointer"
               >
                 <img src="/assets/icons/trash.svg" alt="" className="size-4 invert" />
               </button>
@@ -62,14 +62,14 @@ export default function QuestionForm({ number, question, onChange, onRemove }) {
 
   return (
     <div className="pt-10">
-      <div className="grid grid-cols-12 gap-10">
+      <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
         <div className="col-span-12 lg:col-span-2">
           <h1 className="text-center text-[200px] font-bold">{number}</h1>
           {onRemove && (
             <button
               type="button"
               onClick={onRemove}
-              className="mx-auto flex items-center gap-2 text-gray-200 hover:text-white"
+              className="mx-auto flex items-center gap-2 text-gray-200 hover:text-white cursor-pointer"
             >
               <img src="/assets/icons/trash.svg" alt="" className="size-4" />
               Remove question
@@ -77,7 +77,7 @@ export default function QuestionForm({ number, question, onChange, onRemove }) {
           )}
         </div>
         <div className="col-span-12 lg:col-span-10">
-          <div className="grid grid-cols-12 gap-10">
+          <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
             <div className="col-span-12">
               <InputField label="Question" value={question.text} onChange={(text) => patch({ text })} placeholder="Enter question" required />
             </div>
@@ -107,7 +107,7 @@ export default function QuestionForm({ number, question, onChange, onRemove }) {
               <button
                 type="button"
                 onClick={() => patch({ answers: [...question.answers, createAnswer()] })}
-                className="bg-gray-50 hover:bg-gray-200 rounded-full text-sm px-8 py-3 w-full lg:w-auto"
+                className="bg-gray-50 hover:bg-gray-200 rounded-full text-sm px-8 py-3 w-full lg:w-auto cursor-pointer"
               >
                 <span className="text-black text-[16px] font-semibold">Add Answer</span>
               </button>

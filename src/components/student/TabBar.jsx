@@ -1,21 +1,24 @@
-// Controlled tab buttons. Visual states come from the global `.tab-btn` / `.active` classes.
-export default function TabBar({ items, value, onChange, className = 'flex', buttonClass, labelClass = '' }) {
+// Controlled pill tab bar. The active segment is a rounded pill that sits inside the rounded container.
+export default function TabBar({ items, value, onChange, className = '', buttonClass = '', labelClass = 'text-[15px]' }) {
   return (
-    <div className={className}>
-      {items.map((item, index) => (
-        <button
-          key={item.key}
-          type="button"
-          onClick={() => onChange(item.key)}
-          className={`tab-btn ${value === item.key ? 'active' : ''} ${buttonClass(index, items.length)}`}
-        >
-          <span className={labelClass}>{item.label}</span>
-        </button>
-      ))}
+    <div role="tablist" className={`flex gap-2 rounded-[21px] bg-black p-2 w-full ${className}`}>
+      {items.map((item) => {
+        const active = value === item.key
+        return (
+          <button
+            key={item.key}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(item.key)}
+            className={`flex-1 rounded-[14px] px-3 py-3 text-center cursor-pointer transition-colors ${
+              active ? 'bg-[#232323] text-white' : 'text-[#717171] hover:text-white hover:bg-[#151515]'
+            } ${buttonClass}`}
+          >
+            <span className={labelClass}>{item.label}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }
-
-// Button classes for a two-tab bar whose outer top corners are rounded.
-export const roundedTopTabClass = (index) =>
-  `w-full px-2 py-4 text-center cursor-pointer ${index === 0 ? 'rounded-tl-[21px]' : 'rounded-tr-[21px]'}`

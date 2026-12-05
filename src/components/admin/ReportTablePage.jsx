@@ -15,15 +15,13 @@ export const exportColumn = {
 }
 
 // Shared shell of the report detail screens: back header + searchable table with an Export column.
-export default function ReportTablePage({ title, columns, rows }) {
+export default function ReportTablePage({ title, columns, rows, filterKey, filterLabel }) {
   return (
     <AdminLayout>
       <PageHeading title="Report">
         <BackHeader to="/admin/report" title={title} />
       </PageHeading>
-      <div className="space-y-10">
-        <SearchableDataTable columns={[...columns, exportColumn]} rows={rows} />
-      </div>
+      <SearchableDataTable columns={[...columns, exportColumn]} rows={rows} filterKey={filterKey} filterLabel={filterLabel} />
     </AdminLayout>
   )
 }

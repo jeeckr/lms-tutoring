@@ -4,8 +4,9 @@ import ReplayVideoModal from '../ReplayVideoModal.jsx'
 import { classDetail, classReplays, replayStatusStyles } from '@/data/student.js'
 
 // Right column of the class detail page: replay videos with their watch status.
-export default function ClassReplayList() {
+export default function ClassReplayList({ topic }) {
   const [active, setActive] = useState(null)
+  const videos = classReplays.filter((video) => !topic || video.topic === topic)
 
   return (
     <section>
@@ -16,9 +17,9 @@ export default function ClassReplayList() {
         </div>
         <span className="text-[15px] text-gray-400">available until: {classDetail.replayAvailableUntil}</span>
       </div>
-      <div className="h-[135vh] overflow-y-auto">
-        <div className="space-y-6 lg:pr-4">
-          {classReplays.map((video) => (
+      <div>
+        <div className="space-y-8 lg:pr-4">
+          {videos.map((video) => (
             <div key={video.id} className="flex flex-col gap-5">
               <ReplayTile
                 height="h-[242px]"
@@ -27,8 +28,8 @@ export default function ClassReplayList() {
                 onClick={() => setActive(video)}
               />
               <div className="flex flex-col gap-3 px-5">
-                <span className="text-white text-[15px]">{video.topic}</span>
-                <div className="flex items-center justify-between gap-3">
+                <span className="text-white text-[15px]">{video.title}</span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <span className="text-gray-275">Watch :</span>
                     <span
@@ -42,9 +43,10 @@ export default function ClassReplayList() {
               </div>
             </div>
           ))}
+          {videos.length === 0 && <p className="text-gray-200">No replay videos for this topic.</p>}
         </div>
       </div>
-      <ReplayVideoModal open={Boolean(active)} onClose={() => setActive(null)} topic={active?.topic} />
+      <ReplayVideoModal open={Boolean(active)} onClose={() => setActive(null)} subject={classDetail.subject} topic={active?.title} />
     </section>
   )
 }

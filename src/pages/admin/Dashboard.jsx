@@ -4,7 +4,7 @@ import PerformanceOverviewCard from '@/components/admin/PerformanceOverviewCard.
 import ReplayPendingCard from '@/components/admin/ReplayPendingCard.jsx'
 import TotalUsersCard from '@/components/admin/TotalUsersCard.jsx'
 import UpcomingClassesTable from '@/components/admin/UpcomingClassesTable.jsx'
-import { dashboardStats, studentPerformanceOverview, upcomingClassesToday } from '@/data/admin.js'
+import { dashboardStats, replayPending, studentPerformanceOverview, upcomingClassesToday, upcomingDate } from '@/data/admin.js'
 
 export default function Dashboard() {
   return (
@@ -19,15 +19,15 @@ export default function Dashboard() {
 
         <hr className="border-[#3A3A3A]" />
 
-        <UpcomingClassesTable classes={upcomingClassesToday} date="27 Jun 2025" moreTo="/admin/classes" />
+        <UpcomingClassesTable classes={upcomingClassesToday} date={upcomingDate} moreTo="/admin/classes" />
 
         <hr className="border-[#3A3A3A]" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <ReplayPendingCard
-            days="2 Days"
-            group="Group A, Form 2"
-            subject="Add Math Subject Long Long Subject"
+            days={replayPending.days}
+            group={replayPending.group}
+            subject={replayPending.subject}
             fullTo="/admin/study-materials/replay-video"
           />
           <PerformanceOverviewCard overview={studentPerformanceOverview} allTo="/admin/students-performance" />

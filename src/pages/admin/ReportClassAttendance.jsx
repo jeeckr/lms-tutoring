@@ -16,10 +16,10 @@ const COLUMNS = [
     render: (row) => (
       <>
         <div>
-          <span className="text-[#4E4B4B]">Attend:</span> {row.attend}
+          <span className="text-[#8a8a8a]">Attend:</span> {row.attend}
         </div>
         <div>
-          <span className="text-[#4E4B4B]">Absent:</span> {row.absent}
+          <span className="text-[#8a8a8a]">Absent:</span> {row.absent}
         </div>
       </>
     ),
@@ -28,5 +28,5 @@ const COLUMNS = [
 ]
 
 export default function ReportClassAttendance() {
-  return <ReportTablePage title="Class Attendance" columns={COLUMNS} rows={classAttendanceRows} />
+  return <ReportTablePage title="Class Attendance" columns={COLUMNS} rows={classAttendanceRows} filterKey="status" filterLabel="Filter by class status" />
 }

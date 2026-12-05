@@ -9,7 +9,7 @@ export default function AnswerOption({ name, text, checked, onChange, tone = 'de
   const { row, dot } = tones[tone]
 
   return (
-    <label className={`flex items-center gap-3 ${row} text-white rounded-[15px] py-3 px-6 cursor-pointer`}>
+    <label className={`flex items-center gap-3 ${row} text-white rounded-[15px] py-3 px-6 ${disabled ? 'cursor-default' : 'cursor-pointer hover:brightness-125'}`}>
       <input
         type="radio"
         name={name}

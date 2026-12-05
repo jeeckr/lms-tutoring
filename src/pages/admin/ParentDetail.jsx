@@ -9,7 +9,7 @@ import SectionHeading from '@/components/admin/SectionHeading.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
 import TableShell from '@/components/admin/TableShell.jsx'
 import { Td, Tr } from '@/components/admin/TableCells.jsx'
-import { parentDetail } from '@/data/admin.js'
+import { getParentDetail } from '@/data/admin.js'
 
 const HEADERS = [
   'No',
@@ -23,7 +23,8 @@ const HEADERS = [
 
 export default function ParentDetail() {
   const { parentId } = useParams()
-  const { children } = parentDetail
+  const parent = getParentDetail(parentId)
+  const { children } = parent
 
   return (
     <AdminLayout>
@@ -34,17 +35,17 @@ export default function ParentDetail() {
         <ProfileCard title="Parent Details">
           <ProfileSection icon="user-black">
             <ProfileField label="Parent Name" wide>
-              {parentDetail.name}
+              {parent.name}
             </ProfileField>
-            <ProfileField label="Email">{parentDetail.email}</ProfileField>
+            <ProfileField label="Email">{parent.email}</ProfileField>
             <ProfileField label="Status Account">
-              <StatusText status={parentDetail.status} />
+              <StatusText status={parent.status} />
             </ProfileField>
           </ProfileSection>
         </ProfileCard>
 
         <div className="space-y-5">
-          <SectionHeading title="Children List" subtitle={`${children.length} children`} />
+          <SectionHeading title="Children List" subtitle={`${children.length} ${children.length === 1 ? 'child' : 'children'}`} />
           <TableShell headers={HEADERS}>
             {children.map((child, childIndex) =>
               child.subjects.map((row, rowIndex) => (
@@ -52,7 +53,9 @@ export default function ParentDetail() {
                   {rowIndex === 0 && (
                     <>
                       <Td rowSpan={child.subjects.length}>{childIndex + 1}</Td>
-                      <Td rowSpan={child.subjects.length}>{child.dashboardAccess}</Td>
+                      <Td rowSpan={child.subjects.length}>
+                        <StatusText status={child.dashboardAccess} />
+                      </Td>
                       <Td rowSpan={child.subjects.length}>{child.name}</Td>
                     </>
                   )}
@@ -61,15 +64,13 @@ export default function ParentDetail() {
                     <StatusText status={row.status} />
                   </Td>
                   <Td>{row.plan}</Td>
-                  <Td>
-                    <RowActions>
-                      <IconAction
-                        icon="eye"
-                        label="View"
-                        to={`/admin/users/parents/${parentId}/children/${child.id}`}
-                      />
-                    </RowActions>
-                  </Td>
+                  {rowIndex === 0 && (
+                    <Td rowSpan={child.subjects.length}>
+                      <RowActions>
+                        <IconAction icon="eye" label="View" to={`/admin/users/parents/${parent.id}/children/${child.id}`} />
+                      </RowActions>
+                    </Td>
+                  )}
                 </Tr>
               )),
             )}

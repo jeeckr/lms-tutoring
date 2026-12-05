@@ -85,3 +85,13 @@ Forms have no backend: submitting returns to the list.
   the dummy data was made consistent with the headers.
 - No pagination existed in the source, so no `Pagination` component was created.
 - All personal data is fictional (`example.com` addresses, invented names).
+
+## Dummy data and list behaviour (revision)
+
+- `src/data/admin.js` is built from base tables (tutors, students, parents, classes, groups, enrollments,
+  subscriptions) so lists, details and reports agree; dates are relative to today. Detail pages look the record up by
+  route id (`getStudentDetail`, `getParentDetail`, `getTutorDetail`, `getClassDetail`, `getSubscriptionDetail`,
+  `getMaterialGroup`, `getReplayDetail`...). Unknown ids fall back to the first record.
+- Lists have sortable headers (click a header with a `key`) and an optional status/subject filter (`FilterTabs`,
+  `filterKey` prop of `SearchableDataTable`) next to the search box.
+- Tutors use `/assets/images/people/tutor-1..6.svg` as avatars.

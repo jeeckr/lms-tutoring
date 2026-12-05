@@ -1,6 +1,7 @@
+import { useParams } from 'react-router-dom'
 import AdminLayout from '@/components/layout/AdminLayout.jsx'
 import EntityForm from '@/components/admin/EntityForm.jsx'
-import { classFormDefaults, classFormOptions } from '@/data/admin.js'
+import { classFormOptions, classFormValues } from '@/data/admin.js'
 
 const FIELDS_BASE = [
   { name: 'groupName', label: 'Class Group Name', placeholder: 'Enter class group name' },
@@ -14,6 +15,7 @@ const EMPTY_VALUES = { subject: '', groupName: '', tutor: '', date: '', period: 
 
 // Add (mode="add") and edit (mode="edit") share the same form. The subject is locked when editing.
 export default function ClassForm({ mode }) {
+  const { classId } = useParams()
   const isEdit = mode === 'edit'
   const fields = [
     {
@@ -32,11 +34,12 @@ export default function ClassForm({ mode }) {
   return (
     <AdminLayout>
       <EntityForm
+        key={classId ?? 'new'}
         heading="Classes"
         title={isEdit ? 'Edit Class' : 'Add Class'}
         backTo="/admin/classes"
         fields={fields}
-        initialValues={isEdit ? classFormDefaults : EMPTY_VALUES}
+        initialValues={isEdit ? classFormValues(classId) : EMPTY_VALUES}
         submitLabel={isEdit ? 'Update Class' : 'Add Class'}
       />
     </AdminLayout>

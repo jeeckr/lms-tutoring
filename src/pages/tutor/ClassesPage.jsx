@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import TutorLayout from '@/components/tutor/TutorLayout.jsx'
 import BackHeading from '@/components/tutor/BackHeading.jsx'
 import SubjectFilter from '@/components/tutor/SubjectFilter.jsx'
 import { SelectField } from '@/components/tutor/fields.jsx'
 import ListToolbar from '@/components/tutor/ListToolbar.jsx'
-import DataTable, { Cell, Row } from '@/components/tutor/DataTable.jsx'
+import DataTable, { Cell, Row, Truncate } from '@/components/tutor/DataTable.jsx'
 import { ViewLink } from '@/components/tutor/TableAction.jsx'
 import Pagination from '@/components/tutor/Pagination.jsx'
 import useSearchPagination from '@/components/tutor/useSearchPagination.js'
@@ -24,17 +24,18 @@ const columns = [
 
 export default function ClassesPage() {
   const [form, setForm] = useState('')
-  const list = useSearchPagination(classGroups)
+  const rows = useMemo(() => classGroups.filter((item) => !form || String(item.form) === form), [form])
+  const list = useSearchPagination(rows)
 
   return (
     <TutorLayout current="All Classes">
-      <div className="space-y-10 divide-y divide-zinc-700">
-        <div className="pt-10 grid grid-cols-3">
+      <div className="divide-y divide-zinc-700 pb-10">
+        <div className="py-10 grid grid-cols-3">
           <div className="col-span-3">
             <BackHeading to={tutorHome} title="All Classes" />
           </div>
           <SubjectFilter>
-            <SelectField label="Form" value={form} onChange={setForm} options={formOptions} placeholder="Select form" />
+            <SelectField label="Form" value={form} onChange={setForm} options={formOptions} placeholder="All forms" />
           </SubjectFilter>
         </div>
 
@@ -47,13 +48,13 @@ export default function ClassesPage() {
               {list.visible.map((item, index) => (
                 <Row key={item.id}>
                   <Cell>{index + 1 + (list.page - 1) * 10}</Cell>
-                  <Cell>{item.group}</Cell>
+                  <Cell>{item.group} <span className="text-gray-200">· Form {item.form}</span></Cell>
                   <Cell>{item.totalStudents}</Cell>
-                  <Cell>{item.latestTopic}</Cell>
+                  <Cell><Truncate>{item.latestTopic}</Truncate></Cell>
                   <Cell>{item.replayDate}</Cell>
                   <Cell>{item.notesDate}</Cell>
                   <Cell>{item.quizDate}</Cell>
-                  <Cell>{item.liveUrl}</Cell>
+                  <Cell><Truncate className="max-w-[14rem]">{item.liveUrl}</Truncate></Cell>
                   <Cell><ViewLink to={`/tutor/classes/${item.id}`} /></Cell>
                 </Row>
               ))}

@@ -13,7 +13,7 @@ export default function SummaryCard({ icon, label, name, strip, info, className 
           </div>
           <div className="flex items-center py-2 px-6 bg-[#181818] rounded-[13px]">
             <span className="font-bebas">{strip}</span>
-            <div className="text-[#4C4C4C] px-8">{info}</div>
+            <div className="text-[#8A8A8A] px-8">{info}</div>
           </div>
         </div>
       </div>

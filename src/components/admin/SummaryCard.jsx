@@ -6,17 +6,19 @@ export default function SummaryCard({ children }) {
 }
 
 // Row with a round avatar icon (or an empty spacer when `icon` is omitted).
-export function SummaryRow({ icon, label, children }) {
+export function SummaryRow({ icon, image, label, children }) {
   return (
     <div className="flex items-start gap-4">
-      {icon ? (
+      {image ? (
+        <img src={image} alt="" className="w-10 h-10 rounded-full object-cover object-top bg-white shrink-0" />
+      ) : icon ? (
         <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0">
           <img src={`/assets/icons/${icon}.svg`} alt="" className="w-5 h-5" />
         </div>
       ) : (
-        <div className="w-10 h-10" />
+        <div className="w-10 h-10 shrink-0" />
       )}
-      <div className="flex-1">
+      <div className="flex-1 min-w-0">
         <p className="text-gray-200">{label}</p>
         <p className="text-gray-75">{children}</p>
       </div>
@@ -28,7 +30,7 @@ export function SummaryRow({ icon, label, children }) {
 export function SummaryPairs({ items }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="w-10 h-10" />
+      <div className="w-10 h-10 shrink-0" />
       <div className="flex-1 grid grid-cols-4 gap-3 lg:gap-0">
         {items.map(([label, value]) => (
           <div key={label} className="col-span-4 md:col-span-2 lg:col-span-1">

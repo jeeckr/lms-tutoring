@@ -5,29 +5,39 @@ import EnrolmentIntro from '@/components/student/enrolment/EnrolmentIntro.jsx'
 import PlanPicker from '@/components/student/enrolment/PlanPicker.jsx'
 import ClassGroupCard from '@/components/student/enrolment/ClassGroupCard.jsx'
 import PaymentDetailsPanel from '@/components/student/enrolment/PaymentDetailsPanel.jsx'
-import { classCountOptions, classGroups, planOptions, subjectFilterOptions } from '@/data/student.js'
+import { classCountOptions, classGroups, formatMoney, planOptions, subjectFilterOptions } from '@/data/student.js'
 
 const priceOf = (group) => parseFloat(group.price.replace('RM', ''))
+const limitOf = (classCount) => (classCount ? parseInt(classCount, 10) : Infinity)
 const selectClass =
-  'bg-gray-1000 border border-gray-950 text-gray-75 placeholder:text-gray-500 rounded-[14px] px-4 py-3'
+  'bg-gray-1000 border border-gray-950 text-gray-75 rounded-[14px] px-4 py-3 cursor-pointer'
 
 export default function EnrolmentClassesPage() {
   const [classCount, setClassCount] = useState('')
   const [plan, setPlan] = useState('3')
-  const [subject, setSubject] = useState('Subject')
+  const [subject, setSubject] = useState('')
   const [selectedIds, setSelectedIds] = useState([])
 
   const selected = classGroups.filter((group) => selectedIds.includes(group.id))
-  const total = `RM${selected.reduce((sum, group) => sum + priceOf(group), 0).toFixed(2)}`
+  const total = formatMoney(selected.reduce((sum, group) => sum + priceOf(group), 0))
+  const visibleGroups = classGroups.filter((group) => !subject || group.subject === subject)
   const toggle = (id) =>
-    setSelectedIds((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
+    setSelectedIds((current) => {
+      if (current.includes(id)) return current.filter((x) => x !== id)
+      return current.length >= limitOf(classCount) ? current : [...current, id]
+    })
   const suggest = () =>
-    setSelectedIds(classGroups.filter((group) => !group.disabled && group.status === 'Available').map((group) => group.id))
+    setSelectedIds(
+      classGroups
+        .filter((group) => !group.disabled && group.status === 'Available')
+        .slice(0, limitOf(classCount))
+        .map((group) => group.id),
+    )
 
   return (
     <StudentShell title="Subject Enrollment" parent="My Profile" current="Subject Enrolment">
-      <div className="pt-10">
-        <div className="grid grid-cols-12 gap-10 mb-10">
+      <div className="pt-10 pb-10">
+        <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
           <div className="col-span-12">
             <div className="flex items-center gap-10">
               <BackButton to="/student/enrolment" />
@@ -38,8 +48,8 @@ export default function EnrolmentClassesPage() {
         </div>
       </div>
 
-      <div className="pt-10">
-        <div className="grid grid-cols-12 gap-10">
+      <div className="pt-10 pb-10">
+        <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 lg:col-span-8 pr-5 border-r border-[#1F1F1F]">
             <section className="flex flex-col gap-5 mb-8">
               <div className="flex gap-3">
@@ -52,7 +62,7 @@ export default function EnrolmentClassesPage() {
                 aria-label="Total subjects"
                 className={`${selectClass} w-full lg:w-[50%]`}
               >
-                <option value="">Choose</option>
+                <option value="">No limit</option>
                 {classCountOptions.map((option) => (
                   <option key={option} value={option}>{option}</option>
                 ))}
@@ -82,7 +92,7 @@ export default function EnrolmentClassesPage() {
                       onChange={(e) => setSubject(e.target.value)}
                       className={`${selectClass} block w-full lg:w-[250px]`}
                     >
-                      <option value="">Choose</option>
+                      <option value="">All subjects</option>
                       {subjectFilterOptions.map((option) => (
                         <option key={option} value={option}>{option}</option>
                       ))}
@@ -92,15 +102,15 @@ export default function EnrolmentClassesPage() {
                 <button
                   type="button"
                   onClick={suggest}
-                  className="relative p-[2px] bg-linear-to-r from-[#B9048D] to-[#FE9D01] rounded-full flex items-center justify-center"
+                  className="relative p-[2px] w-full lg:w-auto cursor-pointer bg-linear-to-r from-[#B9048D] to-[#FE9D01] rounded-full flex items-center justify-center"
                 >
                   <span className="bg-black hover:bg-linear-to-r from-[#B9048D] to-[#FE9D01] text-white hover:text-black rounded-full text-sm px-5 py-3 w-full lg:w-[230px] cursor-pointer text-[16px] font-semibold block text-center">
                     Use AI Suggestion
                   </span>
                 </button>
               </div>
-              <div className="grid grid-cols-12 gap-10">
-                {classGroups.map((group) => (
+              <div className="grid grid-cols-12 gap-6">
+                {visibleGroups.map((group) => (
                   <ClassGroupCard key={group.id} group={group} selected={selectedIds.includes(group.id)} onToggle={toggle} />
                 ))}
               </div>
@@ -110,7 +120,7 @@ export default function EnrolmentClassesPage() {
             groups={selected}
             total={total}
             onRemove={toggle}
-            continueState={{ classes: selected.length }}
+            continueState={{ groups: selected }}
           />
         </div>
       </div>

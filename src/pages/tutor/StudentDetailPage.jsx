@@ -1,11 +1,13 @@
+import { useMemo } from 'react'
+import { useParams } from 'react-router-dom'
 import TutorLayout from '@/components/tutor/TutorLayout.jsx'
 import BackHeading from '@/components/tutor/BackHeading.jsx'
 import SummaryCard from '@/components/tutor/SummaryCard.jsx'
 import ListToolbar from '@/components/tutor/ListToolbar.jsx'
-import DataTable, { Cell, Row } from '@/components/tutor/DataTable.jsx'
+import DataTable, { Cell, Row, Truncate } from '@/components/tutor/DataTable.jsx'
 import { EditableValue } from '@/components/tutor/TableAction.jsx'
 import useSearchPagination from '@/components/tutor/useSearchPagination.js'
-import { studentDetail, studentOverview, studentScores, subjectInfo, tutorHome } from '@/data/tutor.js'
+import { getStudent, getStudentOverview, getStudentScores, subjectInfo, tutorHome } from '@/data/tutor.js'
 
 const columns = ['No', 'Topic', 'Quiz Scores', 'Attendance', 'Replay Views', 'Notes Remarks']
 
@@ -22,12 +24,12 @@ function SessionCells({ session, remarksTo }) {
   )
 }
 
-function Overview() {
+function Overview({ stats }) {
   return (
     <div className="col-span-3 lg:col-span-1">
       <h6 className="text-[20px] text-gray-75 font-semibold mb-8">Overview</h6>
       <div className="flex flex-col gap-8">
-        {studentOverview.map((stat) => (
+        {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col gap-5">
             <span className="text-gray-200">{stat.label}</span>
             <div className="flex items-center gap-8">
@@ -42,7 +44,10 @@ function Overview() {
 }
 
 export default function StudentDetailPage() {
-  const list = useSearchPagination(studentScores, studentScores.length)
+  const { studentId } = useParams()
+  const student = getStudent(studentId)
+  const scores = useMemo(() => getStudentScores(student.id), [student.id])
+  const list = useSearchPagination(scores, scores.length)
 
   return (
     <TutorLayout
@@ -52,7 +57,7 @@ export default function StudentDetailPage() {
         { label: 'Students Performance', to: '/tutor/student-performance' },
       ]}
     >
-      <div className="space-y-10">
+      <div className="space-y-10 pb-10">
         <div className="pt-10 grid grid-cols-3 gap-10">
           <div className="col-span-3 lg:col-span-2 lg:border-r border-white/10 lg:pr-10">
             <BackHeading to="/tutor/student-performance" title="View Student" />
@@ -60,9 +65,9 @@ export default function StudentDetailPage() {
               className=""
               icon="/assets/icons/student-black.svg"
               label="Student Name"
-              name={studentDetail.name}
+              name={student.name}
               strip={subjectInfo.name}
-              info={`Form: ${studentDetail.form} | Class Group: ${studentDetail.group}`}
+              info={`Form: ${student.form} | Class Group: ${student.group}`}
             />
 
             <div className="w-full pt-10 grid grid-cols-3 gap-8">
@@ -77,7 +82,7 @@ export default function StudentDetailPage() {
                         {sessionIndex === 0 && (
                           <>
                             <Cell rowSpan={item.sessions.length}>{index + 1}</Cell>
-                            <Cell rowSpan={item.sessions.length}>{item.topic}</Cell>
+                            <Cell rowSpan={item.sessions.length}><Truncate className="max-w-[14rem]">{item.topic}</Truncate></Cell>
                           </>
                         )}
                         <SessionCells session={session} remarksTo="#" />
@@ -88,7 +93,7 @@ export default function StudentDetailPage() {
               </div>
             </div>
           </div>
-          <Overview />
+          <Overview stats={getStudentOverview(student.id)} />
         </div>
       </div>
     </TutorLayout>

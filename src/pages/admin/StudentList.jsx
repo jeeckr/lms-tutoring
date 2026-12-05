@@ -5,7 +5,7 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SearchableDataTable from '@/components/admin/SearchableDataTable.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { students } from '@/data/admin.js'
+import { dashboardStats, students } from '@/data/admin.js'
 
 const COLUMNS = [
   { header: 'No', render: (_row, i) => i + 1 },
@@ -18,7 +18,7 @@ const COLUMNS = [
     render: (row) => (
       <>
         <span>{row.parent?.name ?? '-'}</span>
-        <p className="text-[#4E4B4B]">{row.parent?.email ?? row.parentEmail}</p>
+        <p className="text-[#8a8a8a]">{row.parent?.email ?? row.parentEmail}</p>
       </>
     ),
   },
@@ -40,12 +40,12 @@ export default function StudentList() {
       <PageHeading title="User Management">
         <ListToolbar
           title="Student Lists"
-          count="1,234  Students"
+          count={`${dashboardStats.students} Students`}
           actionLabel="Add New Student"
           actionTo="/admin/users/students/new"
         />
       </PageHeading>
-      <SearchableDataTable columns={COLUMNS} rows={students} />
+      <SearchableDataTable columns={COLUMNS} rows={students} filterKey="status" filterLabel="Filter by status" />
     </AdminLayout>
   )
 }

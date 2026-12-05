@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useParams } from 'react-router-dom'
 import AdminLayout from '@/components/layout/AdminLayout.jsx'
 import BackHeader from '@/components/admin/BackHeader.jsx'
 import ConfirmModal from '@/components/admin/ConfirmModal.jsx'
@@ -7,7 +8,7 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
 import SubscriptionOverview from '@/components/admin/SubscriptionOverview.jsx'
 import SummaryCard, { SummaryDivider, SummaryRow, SummaryStatus } from '@/components/admin/SummaryCard.jsx'
-import { subscriptionDetail } from '@/data/admin.js'
+import { getSubscriptionDetail } from '@/data/admin.js'
 
 const ACTIONS = {
   renew: {
@@ -36,25 +37,30 @@ const COLUMNS = [
   { header: 'Status', render: (row) => <StatusText status={row.status} /> },
 ]
 
-const actionButton = 'font-semibold rounded-full py-3 text-center w-full'
+const filled = 'font-semibold rounded-full py-3 text-center w-full cursor-pointer bg-white hover:bg-gray-200 text-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white'
+const outlined = 'font-semibold rounded-full py-3 text-center w-full cursor-pointer border border-white text-white hover:bg-white/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent'
 
-export default function SubscriptionDetail() {
-  const detail = subscriptionDetail
+function SubscriptionView({ detail }) {
   const [status, setStatus] = useState(detail.status)
+  const [payments, setPayments] = useState(detail.payments)
   const [pending, setPending] = useState(null)
   const action = pending ? ACTIONS[pending] : null
+  const cancelled = status === 'Cancelled'
+  const canRefund = payments.some((p) => p.status === 'Paid')
 
   const confirm = () => {
     if (pending === 'cancel') setStatus('Cancelled')
     if (pending === 'renew') setStatus('Active')
+    if (pending === 'refund') {
+      const index = payments.map((p) => p.status).lastIndexOf('Paid')
+      setPayments((prev) => prev.map((p, i) => (i === index ? { ...p, status: 'Refunded' } : p)))
+      setStatus('Refunded')
+    }
     setPending(null)
   }
 
   return (
-    <AdminLayout>
-      <PageHeading title="Subscription">
-        <BackHeader to="/admin/subscriptions" title="View Subscription" />
-      </PageHeading>
+    <>
       <div className="space-y-10">
         <SummaryCard>
           <SummaryRow icon="student-black" label="Student Name">
@@ -67,25 +73,25 @@ export default function SubscriptionDetail() {
           <SummaryStatus status={status} />
           <SummaryDivider />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <button type="button" onClick={() => setPending('renew')} className={`bg-white hover:bg-gray-200 text-black ${actionButton}`}>
+            <button type="button" onClick={() => setPending('renew')} className={filled}>
               Renew Subscription
             </button>
-            <button type="button" onClick={() => setPending('refund')} className={`bg-white hover:bg-gray-200 text-black ${actionButton}`}>
+            <button type="button" onClick={() => setPending('refund')} disabled={!canRefund} className={filled}>
               Apply Refund
             </button>
-            <button type="button" onClick={() => setPending('cancel')} className="rounded-full py-3 border border-white text-white hover:bg-white/10 text-center w-full">
+            <button type="button" onClick={() => setPending('cancel')} disabled={cancelled} className={outlined}>
               Cancel Subscription
             </button>
           </div>
         </SummaryCard>
 
-        <SubscriptionOverview info={detail.info} subjects={detail.subjectsCovered} />
+        <SubscriptionOverview info={detail.info} subjects={detail.subjects} />
 
         <div className="space-y-5">
           <div>
             <h6 className="text-gray-100 font-[600]">Payment History</h6>
           </div>
-          <DataTable columns={COLUMNS} rows={detail.payments} />
+          <DataTable columns={COLUMNS} rows={payments} />
         </div>
       </div>
 
@@ -98,6 +104,20 @@ export default function SubscriptionDetail() {
         onConfirm={confirm}
         onClose={() => setPending(null)}
       />
+    </>
+  )
+}
+
+export default function SubscriptionDetail() {
+  const { subscriptionId } = useParams()
+  const detail = getSubscriptionDetail(subscriptionId)
+
+  return (
+    <AdminLayout>
+      <PageHeading title="Subscription">
+        <BackHeader to="/admin/subscriptions" title="View Subscription" />
+      </PageHeading>
+      <SubscriptionView key={detail.id} detail={detail} />
     </AdminLayout>
   )
 }

@@ -2,8 +2,8 @@
 export default function GroupLabel({ group, form }) {
   return (
     <>
-      <span>{group}</span>
-      <p className="text-[#4E4B4B]">{form}</p>
+      <span className="whitespace-nowrap">{group}</span>
+      <p className="text-[#8a8a8a] whitespace-nowrap">{form}</p>
     </>
   )
 }

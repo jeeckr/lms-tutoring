@@ -8,7 +8,7 @@ export default function PromoInput({ id, label, type = 'text', placeholder, valu
           type="button"
           onClick={onApply}
           aria-label={`Apply ${label.toLowerCase()}`}
-          className="flex items-center justify-center w-8 h-8 ml-2 rounded-full bg-white text-black font-bold shadow"
+          className="flex items-center justify-center size-8 shrink-0 ml-2 rounded-full bg-white hover:bg-gray-200 text-black font-bold shadow cursor-pointer"
         >
           <img src="/assets/icons/plus.svg" alt="" />
         </button>

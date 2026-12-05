@@ -4,7 +4,7 @@ export default function ListToolbar({ title, count, search, onSearch }) {
     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
       <div className="flex flex-col">
         <h6 className="text-[15px] text-gray-75 font-semibold">{title}</h6>
-        <span className="text-gray-910">{count}</span>
+        <span className="text-[#8A8A8A]">{count}</span>
       </div>
       {onSearch && (
         <div className="flex items-center w-full lg:w-[350px] bg-white border border-gray-280 rounded-full px-2 py-2">

@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import AdminLayout from '@/components/layout/AdminLayout.jsx'
 import EntityForm from '@/components/admin/EntityForm.jsx'
-import { findById, subscriptionPlanOptions, subscriptions } from '@/data/admin.js'
+import { findById, subscriptionPlanOptions, subscriptionStartIso, subscriptions } from '@/data/admin.js'
 
 const FIELDS = [
   { name: 'student', label: 'Student Name' },
@@ -19,13 +19,14 @@ export default function SubscriptionForm({ mode }) {
   const initialValues = {
     student: current?.student ?? '',
     plan: current?.plan ?? subscriptionPlanOptions[0],
-    startDate: isEdit ? '2025-01-01' : '',
+    startDate: current ? subscriptionStartIso(current.id) : '',
     amount: current?.amount ?? '',
   }
 
   return (
     <AdminLayout>
       <EntityForm
+        key={subscriptionId ?? 'new'}
         heading="Subscription"
         title={isEdit ? 'Edit Subscription' : 'Add Subscription'}
         backTo="/admin/subscriptions"

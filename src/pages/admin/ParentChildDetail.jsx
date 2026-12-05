@@ -7,10 +7,11 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import ProfileCard, { ProfileField, ProfileSection } from '@/components/admin/ProfileCard.jsx'
 import SectionHeading from '@/components/admin/SectionHeading.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { childDetail } from '@/data/admin.js'
+import { getChildDetail } from '@/data/admin.js'
 
 const COLUMNS = [
   { header: 'No', render: (_row, i) => i + 1 },
+  { header: 'Subject', key: 'subject' },
   { header: 'Class Group', render: (row) => <GroupLabel group={row.group} form={row.form} /> },
   { header: 'Tutor Name', key: 'tutor' },
   { header: 'Start Date Subscription', key: 'start' },
@@ -22,7 +23,8 @@ const COLUMNS = [
 ]
 
 export default function ParentChildDetail() {
-  const { parentId } = useParams()
+  const { parentId, childId } = useParams()
+  const child = getChildDetail(childId)
 
   return (
     <AdminLayout>
@@ -33,18 +35,18 @@ export default function ParentChildDetail() {
         <ProfileCard title="Children Details">
           <ProfileSection icon="student-black">
             <ProfileField label="Student Name" wide>
-              {childDetail.name}
+              {child.name}
             </ProfileField>
-            <ProfileField label="Email">{childDetail.email}</ProfileField>
+            <ProfileField label="Email">{child.email}</ProfileField>
             <ProfileField label="Status Account">
-              <StatusText status={childDetail.status} />
+              <StatusText status={child.status} />
             </ProfileField>
           </ProfileSection>
         </ProfileCard>
 
         <div className="space-y-5">
-          <SectionHeading title="Subscription Payment History" subtitle={childDetail.subject} />
-          <DataTable columns={COLUMNS} rows={childDetail.payments} />
+          <SectionHeading title="Subscription Payment History" subtitle={`${child.payments.length} subjects`} />
+          <DataTable columns={COLUMNS} rows={child.payments} />
         </div>
       </div>
     </AdminLayout>

@@ -7,7 +7,7 @@ import { helpNavLinks } from '@/data/auth.js'
 // `footer={false}` drops the footer and fits the content to one screen (login).
 export default function AuthLayout({ tall = false, footer = true, children }) {
   const heroClass = !footer
-    ? 'relative w-full min-h-screen flex items-center font-inter overflow-hidden px-4 py-24 md:py-28'
+    ? 'relative w-full min-h-screen flex items-center font-inter overflow-hidden px-4 pt-20 pb-6 md:pt-24 md:pb-8'
     : tall
     ? 'relative w-full min-h-screen flex items-center font-inter overflow-hidden px-4 py-24 md:py-32'
     : 'relative w-full md:max-h-[900px] flex items-center font-inter overflow-hidden px-4 py-48 md:py-56'

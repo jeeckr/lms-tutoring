@@ -3,16 +3,13 @@ import AuthFooter from '@/components/auth/AuthFooter.jsx'
 import Hero from '@/components/auth/landing/Hero.jsx'
 import PreviewCarousel from '@/components/auth/landing/PreviewCarousel.jsx'
 import ClassCard from '@/components/auth/landing/ClassCard.jsx'
+import NewsCard from '@/components/auth/landing/NewsCard.jsx'
 import TrialBanner from '@/components/auth/landing/TrialBanner.jsx'
 import { classPreviews, landingNavLinks, newsItems, quickStudy } from '@/data/auth.js'
 
-const renderClass = (item) => <ClassCard subject={item.subject} title={item.title} />
+const renderClass = (item) => <ClassCard {...item} />
 
-const renderNews = (item) => (
-  <div className="w-full flex justify-center items-center">
-    <img src="/assets/images/news-card-example.svg" alt={item.alt} />
-  </div>
-)
+const renderNews = (item) => <NewsCard {...item} />
 
 export default function LandingPage() {
   return (

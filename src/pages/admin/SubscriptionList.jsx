@@ -5,14 +5,14 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SearchableDataTable from '@/components/admin/SearchableDataTable.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { subscriptions } from '@/data/admin.js'
+import { dashboardStats, subscriptions } from '@/data/admin.js'
 
 const COLUMNS = [
   { header: 'No', render: (_row, i) => i + 1 },
   { header: 'Student Name', key: 'student' },
   { header: 'Parent Name', key: 'parent' },
   { header: 'Subscription Plan', key: 'plan' },
-  { header: 'Start Date End Date', key: 'period' },
+  { header: 'Start Date - End Date', key: 'period' },
   { header: 'Status', render: (row) => <StatusText status={row.status} /> },
   { header: 'Amount', key: 'amount' },
   {
@@ -32,12 +32,12 @@ export default function SubscriptionList() {
       <PageHeading title="Subscription">
         <ListToolbar
           title="Subscription Lists"
-          count="1,234  subscription"
+          count={`${dashboardStats.activeSubscriptions} Active Subscriptions`}
           actionLabel="Add Subscription"
           actionTo="/admin/subscriptions/new"
         />
       </PageHeading>
-      <SearchableDataTable columns={COLUMNS} rows={subscriptions} />
+      <SearchableDataTable columns={COLUMNS} rows={subscriptions} filterKey="status" filterLabel="Filter by status" />
     </AdminLayout>
   )
 }

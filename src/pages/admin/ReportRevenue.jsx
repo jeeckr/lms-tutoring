@@ -14,5 +14,5 @@ const COLUMNS = [
 ]
 
 export default function ReportRevenue() {
-  return <ReportTablePage title="Revenue (Subscription)" columns={COLUMNS} rows={revenueRows} />
+  return <ReportTablePage title="Revenue (Subscription)" columns={COLUMNS} rows={revenueRows} filterKey="status" filterLabel="Filter by payment status" />
 }

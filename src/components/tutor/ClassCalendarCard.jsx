@@ -10,7 +10,7 @@ const labelClass = 'block mb-2 text-[15px] font-medium text-gray-200 mb-1'
 function FilterSelect({ label, value, onChange, children }) {
   return (
     <label className="w-full flex items-center gap-5">
-      <span className={labelClass}>{label}</span>
+      <span className={`${labelClass} shrink-0 w-14 sm:w-auto`}>{label}</span>
       <div className="relative w-full">
         <select value={value} onChange={(e) => onChange(Number(e.target.value))} className={selectClass}>
           {children}
@@ -24,7 +24,7 @@ function FilterSelect({ label, value, onChange, children }) {
 }
 
 // "Class Calendar" panel: status legend on the left, year / month filters + calendar on the right.
-export default function ClassCalendarCard() {
+export default function ClassCalendarCard({ events, selectedKey, onSelect }) {
   const today = new Date()
   const [year, setYear] = useState(today.getFullYear())
   const [month, setMonth] = useState(today.getMonth())
@@ -40,7 +40,7 @@ export default function ClassCalendarCard() {
         <ClassStatusLegend />
       </div>
       <div className="col-span-12 lg:col-span-7">
-        <div className="flex justify-between gap-10 mb-5">
+        <div className="flex flex-col sm:flex-row sm:justify-between gap-3 sm:gap-6 lg:gap-10 mb-5">
           <FilterSelect label="Year:" value={year} onChange={setYear}>
             {years.map((y) => (
               <option key={y} value={y}>{y}</option>
@@ -52,7 +52,7 @@ export default function ClassCalendarCard() {
             ))}
           </FilterSelect>
         </div>
-        <ClassCalendar year={year} month={month} />
+        <ClassCalendar year={year} month={month} events={events} selectedKey={selectedKey} onSelect={onSelect} />
       </div>
     </div>
   )

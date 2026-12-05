@@ -1,7 +1,7 @@
 // Radio grid for the subscription length. Disabled plans are greyed out.
 export default function PlanPicker({ options, value, onChange }) {
   return (
-    <div className="grid grid-cols-12 gap-8">
+    <div className="grid grid-cols-12 gap-3 lg:gap-8">
       {options.map((option) => (
         <div key={option.value} className="col-span-6 lg:col-span-4">
           <label

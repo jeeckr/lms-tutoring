@@ -60,8 +60,8 @@ export default function EnrolmentSummaryPage() {
 
   return (
     <StudentShell title="Subject Enrollment" parent="My Profile" current="Subject Enrolment">
-      <div className="pt-10">
-        <div className="grid grid-cols-12 gap-10 mb-10">
+      <div className="pt-10 pb-10">
+        <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
           <div className="col-span-12">
             <div className="flex items-center gap-10">
               <BackButton to="/student/enrolment/timetable" />

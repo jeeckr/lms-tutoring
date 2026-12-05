@@ -1,6 +1,4 @@
 import Icon from '@/components/ui/Icon.jsx'
-import { SAMPLE_IMAGE } from '@/data/student.js'
-
 const statusStyles = {
   Available: 'bg-green-900 text-green-100',
   'Join Waitlist': 'bg-red-900 text-red-100',
@@ -11,10 +9,10 @@ export default function ClassGroupCard({ group, selected, onToggle }) {
   const footer = group.disabled ? 'bg-gray-800 text-white' : 'bg-white text-black'
 
   return (
-    <div className="col-span-12 lg:col-span-4">
+    <div className="col-span-12 sm:col-span-6 xl:col-span-4">
       <div className="bg-gray-900 rounded-[21px] text-white flex flex-col h-full">
-        <div className="relative w-full h-[500px] lg:h-[250px] overflow-hidden rounded-t-[13px]">
-          <img src={SAMPLE_IMAGE} alt={`${group.name} with ${group.tutor}`} className="w-full h-full object-cover object-top" />
+        <div className="relative w-full h-[320px] overflow-hidden rounded-t-[21px]">
+          <img src={group.image} alt={`${group.name} with ${group.tutor}`} className="w-full h-full object-cover object-top bg-gray-800" />
           <div className="absolute bottom-0 p-2 w-full">
             <div className="flex items-center justify-between">
               <span className="text-gray-75 text-[34px] font-bebas">{group.name}</span>
@@ -31,7 +29,7 @@ export default function ClassGroupCard({ group, selected, onToggle }) {
           </div>
         </div>
         <div className="px-3 pt-4 pb-5 flex-1">
-          <span className="block text-[15px] text-gray-50">{group.tutor}</span>
+          <span className="block text-[15px] text-gray-50">{group.tutor} · {group.subject}</span>
           <div className="flex items-center gap-2 text-sm text-gray-50 mt-1">
             <img src="/assets/icons/calendar.svg" alt="" className="size-4" />
             <span className="text-gray-50">{group.slot}</span>

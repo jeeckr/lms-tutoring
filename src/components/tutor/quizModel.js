@@ -17,6 +17,17 @@ export const createQuestion = () => ({
   answers: [createAnswer(), createAnswer()],
 })
 
+// Turn plain sample questions ({ text, type, point, answers: [[text, correct]] }) into builder state.
+export const hydrateQuestions = (items) =>
+  items.map((item) => ({
+    id: nextId(),
+    text: item.text,
+    files: [],
+    type: item.type,
+    point: item.point,
+    answers: item.answers.map(([text, correct]) => ({ id: nextId(), text, correct })),
+  }))
+
 // Keep exactly `count` questions: append empty ones or trim the end.
 export function syncQuestions(questions, count) {
   const target = Math.min(Math.max(Number(count) || 1, 1), 50)

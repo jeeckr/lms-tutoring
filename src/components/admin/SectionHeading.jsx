@@ -4,7 +4,7 @@ export default function SectionHeading({ title, subtitle, aside, titleClassName 
     <div className="flex items-center justify-between gap-3">
       <div>
         <h6 className={titleClassName}>{title}</h6>
-        {subtitle && <p className="text-gray-910">{subtitle}</p>}
+        {subtitle && <p className="text-[#8a8a8a]">{subtitle}</p>}
       </div>
       {aside}
     </div>

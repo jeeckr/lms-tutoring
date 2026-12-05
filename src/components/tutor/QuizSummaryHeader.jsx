@@ -19,7 +19,7 @@ export default function QuizSummaryHeader({ title, setup, onBack }) {
   return (
     <div className="pt-10">
       <BackHeading onClick={onBack} title={title} />
-      <div className="grid grid-cols-12 gap-10">
+      <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
         <div className="col-span-12 lg:col-span-2">
           <div className="flex flex-col gap-3 items-center">
             <div className="flex items-center justify-center">

@@ -18,12 +18,12 @@ export default function ChildrenList({ items, selectedId, onSelect }) {
               type="button"
               onClick={() => onSelect(child.id)}
               aria-pressed={selectedId === child.id}
-              className={`w-full flex items-center space-x-3 lg:space-x-5 rounded-md px-4 py-3 text-left ${
-                dimmed ? 'bg-transparent border border-zinc-700' : 'bg-gray-700'
+              className={`w-full flex items-center space-x-3 lg:space-x-5 rounded-md px-4 py-3 text-left cursor-pointer transition ${
+                dimmed ? 'bg-transparent border border-zinc-700 hover:bg-gray-700/60' : 'bg-gray-700 border border-transparent'
               }`}
             >
-              <ChildAvatar />
-              <div className="space-y-2">
+              <ChildAvatar src={child.avatar} />
+              <div className="min-w-0 space-y-1">
                 <p className="text-sm text-zinc-100">{child.name}</p>
                 <p className="text-sm text-zinc-100">{child.grade}</p>
               </div>

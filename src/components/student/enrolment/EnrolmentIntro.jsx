@@ -3,7 +3,7 @@ import { enrolmentNotes, subscriptionIncludes } from '@/data/student.js'
 // "Important notes" and "Your subscription includes" cards at the top of the class picker.
 export default function EnrolmentIntro() {
   return (
-    <div className="col-span-12 grid grid-cols-12 gap-10">
+    <div className="col-span-12 grid grid-cols-12 gap-y-10 lg:gap-x-10">
       <div className="col-span-12 lg:col-span-8">
         <div className="bg-gray-990 rounded-[21px] py-5 px-8">
           <div className="flex items-end mb-3">

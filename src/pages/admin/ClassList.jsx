@@ -27,9 +27,9 @@ export default function ClassList() {
   return (
     <AdminLayout>
       <PageHeading title="Classes">
-        <ListToolbar title="Subjects Lists" count="1,234  Subject" actionLabel="Add Class" actionTo="/admin/classes/new" />
+        <ListToolbar title="Subjects Lists" count={`${classes.length} Subjects`} actionLabel="Add Class" actionTo="/admin/classes/new" />
       </PageHeading>
-      <SearchableDataTable columns={COLUMNS} rows={classes} />
+      <SearchableDataTable columns={COLUMNS} rows={classes} filterKey="status" filterLabel="Filter by status" />
     </AdminLayout>
   )
 }

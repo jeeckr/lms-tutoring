@@ -10,11 +10,12 @@ import ProfileCard, { ProfileField, ProfileSection, ProfileStatus } from '@/comp
 import RowActions from '@/components/admin/RowActions.jsx'
 import SectionHeading from '@/components/admin/SectionHeading.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { studentDetail } from '@/data/admin.js'
+import { getStudentDetail } from '@/data/admin.js'
 
 export default function StudentDetail() {
   const { studentId } = useParams()
-  const { parent, subjects } = studentDetail
+  const student = getStudentDetail(studentId)
+  const { parent, subjects } = student
 
   const columns = [
     { header: 'No', render: (_row, i) => i + 1 },
@@ -22,13 +23,17 @@ export default function StudentDetail() {
     { header: 'Class Group', render: (row) => <GroupLabel group={row.group} form={row.form} /> },
     { header: 'Tutor Name', key: 'tutor' },
     { header: 'Current Plan', key: 'plan' },
-    { header: 'Start Date & End Date', key: 'period' },
+    {
+      header: 'Start Date & End Date',
+      key: 'period',
+      render: (row) => row.period.split(' - ').map((part, i) => <p key={i} className="whitespace-nowrap">{part}</p>),
+    },
     {
       header: 'Payment',
       render: (row) => (
         <>
           <StatusText status={row.payment} />
-          <p className="text-[#4E4B4B]">{row.method}</p>
+          <p className="text-[#8a8a8a]">{row.method}</p>
         </>
       ),
     },
@@ -36,10 +41,10 @@ export default function StudentDetail() {
       header: 'Participation Logs',
       render: (row) => (
         <>
-          <span className="text-[#4E4B4B]">
+          <span className="text-[#8a8a8a]">
             Attendance: <span className="text-gray-100">{row.attendance}</span>
           </span>{' '}
-          <span className="text-[#4E4B4B]">
+          <span className="text-[#8a8a8a]">
             Replay: <span className="text-gray-100">{row.replay}</span>
           </span>
         </>
@@ -48,17 +53,17 @@ export default function StudentDetail() {
     {
       header: 'Performance',
       render: (row) => (
-        <span className="text-[#4E4B4B]">
+        <span className="text-[#8a8a8a]">
           Quizzes: <span className="text-gray-100">{row.quizzes}</span>
         </span>
       ),
     },
-    { header: 'Status', render: (row) => (row.status === '-' ? '-' : <StatusText status={row.status} />) },
+    { header: 'Status', render: (row) => <StatusText status={row.status} /> },
     {
       header: 'Action',
       render: (row) => (
         <RowActions>
-          <IconAction icon="eye" label="View" to={`/admin/users/students/${studentId}/subjects/${row.id}`} />
+          <IconAction icon="eye" label="View" to={`/admin/users/students/${student.id}/subjects/${row.id}`} />
         </RowActions>
       ),
     },
@@ -73,21 +78,21 @@ export default function StudentDetail() {
         <ProfileCard title="Student Details">
           <ProfileSection icon="student-black">
             <ProfileField label="Student Name" wide>
-              {studentDetail.name}
+              {student.name}
             </ProfileField>
-            <ProfileField label="Email">{studentDetail.email}</ProfileField>
-            <PasswordField masked={studentDetail.password} revealed={studentDetail.revealedPassword} />
+            <ProfileField label="Email">{student.email}</ProfileField>
+            <PasswordField key={student.id} masked={student.password} revealed={student.revealedPassword} />
           </ProfileSection>
-          <ProfileSection icon="user-black" label="Parent Details" footer={<ProfileStatus status={studentDetail.status} />}>
+          <ProfileSection icon="user-black" label="Parent Details" footer={<ProfileStatus status={student.status} />}>
             <ProfileField label="Parent Name" wide>
-              {parent.name}
+              {parent?.name ?? '-'}
             </ProfileField>
             <ProfileField
               label="Email"
               wide
-              action={<IconAction icon="eye" ariaLabel="View parent" to={`/admin/users/parents/${parent.id}`} />}
+              action={parent && <IconAction icon="eye" ariaLabel="View parent" to={`/admin/users/parents/${parent.id}`} />}
             >
-              {parent.email}
+              {parent?.email ?? student.parentEmail}
             </ProfileField>
           </ProfileSection>
         </ProfileCard>

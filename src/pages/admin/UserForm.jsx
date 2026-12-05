@@ -33,6 +33,7 @@ export default function UserForm({ role, mode }) {
   return (
     <AdminLayout>
       <EntityForm
+        key={userId ?? 'new'}
         heading="User Management"
         title={isEdit ? `Edit ${label} Details` : `Add New ${label}`}
         backTo={path}

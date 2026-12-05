@@ -4,7 +4,7 @@ export function Tr({ children }) {
 
 export function Td({ className = '', children, ...rest }) {
   return (
-    <td className={`p-4 border border-gray-700 ${className}`} {...rest}>
+    <td className={`px-3 py-4 xl:px-4 border border-gray-700 ${className}`} {...rest}>
       {children}
     </td>
   )

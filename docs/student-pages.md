@@ -64,3 +64,12 @@ All dummy data is in `src/data/student.js`.
 - Source text changes: brand mentions removed, "referral code" became "Referral code", "Expired Date::" fixed, the
   Payment page's FPX logo is a button that returns to the profile (the source had no pay action).
 - Footers: every student screen uses `PortalLayout footer`.
+
+## Dummy data and polish notes (revision)
+
+- `src/data/student.js` builds all dates relative to today (helpers `at`, `fmtDateTime`) and uses six fixed tutors
+  (`TUTORS`, illustrations `/assets/images/people/tutor-1..6.svg`, one per tutor). Quizzes come from a small per-subject
+  question bank; quiz pages read `?id=` (`getQuiz`).
+- `TabBar` is a pill segmented control (rounded active segment). `ArrowButton` is a fixed circle with a `disabled` state.
+- Filters, tabs, selects and search on the dashboard, my-subject, class detail and enrolment pages filter the dummy data.
+- Note: never use `grid-cols-12 gap-10` without a `lg:` prefix on the x gap; 11 gaps exceed a phone width and cause horizontal scroll.

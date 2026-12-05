@@ -6,35 +6,35 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import ProfileCard, { ProfileField, ProfileSection } from '@/components/admin/ProfileCard.jsx'
 import SectionHeading from '@/components/admin/SectionHeading.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { tutorReplayDetail } from '@/data/admin.js'
-
-const COLUMNS = [
-  { header: 'No', render: (_row, i) => i + 1 },
-  { header: 'Topic', key: 'topic' },
-  { header: 'Date Assign', key: 'date' },
-  { header: 'Replay Status', render: (row) => <StatusText status={row.status} tone={row.status === 'Pending' ? 'amber' : undefined} /> },
-  { header: 'Pending Day', key: 'pendingDays' },
-  { header: 'Absent Student (80)', key: 'absent' },
-]
+import { getReplayDetail } from '@/data/admin.js'
 
 export default function TutorReplayDetail() {
-  const { tutorId } = useParams()
-  const detail = tutorReplayDetail
+  const { groupId } = useParams()
+  const detail = getReplayDetail(groupId)
+
+  const columns = [
+    { header: 'No', render: (_row, i) => i + 1 },
+    { header: 'Topic', key: 'topic' },
+    { header: 'Date Assign', key: 'date' },
+    { header: 'Replay Status', key: 'status', render: (row) => <StatusText status={row.status} /> },
+    { header: 'Pending Day', key: 'pendingDays' },
+    { header: `Absent Student (${detail.students})`, key: 'absent' },
+  ]
 
   return (
     <AdminLayout>
       <PageHeading title="User Management">
-        <BackHeader to={`/admin/users/tutors/${tutorId}`} title="View Replay Details" />
+        <BackHeader to={`/admin/users/tutors/${detail.tutor.id}`} title="View Replay Details" />
       </PageHeading>
       <div className="space-y-10">
         <ProfileCard title="Tutor Details">
-          <ProfileSection icon="user-black">
+          <ProfileSection image={detail.tutor.photo}>
             <ProfileField label="Tutor Name" wide>
-              {detail.tutor}
+              {detail.tutor.name}
             </ProfileField>
-            <ProfileField label="Email">{detail.email}</ProfileField>
+            <ProfileField label="Email">{detail.tutor.email}</ProfileField>
             <ProfileField label="Status Account">
-              <StatusText status={detail.status} />
+              <StatusText status={detail.tutor.status} />
             </ProfileField>
           </ProfileSection>
         </ProfileCard>
@@ -45,14 +45,16 @@ export default function TutorReplayDetail() {
             subtitle={detail.subject}
             aside={
               <div className="flex flex-col items-end text-sm">
-                <h6 className="text-[#4E4B4B]">
+                <h6 className="text-[#8a8a8a]">
                   {detail.form} &nbsp;<span className="text-gray-100">{detail.group}</span>
                 </h6>
-                <p>{detail.classStatus}</p>
+                <p>
+                  <StatusText status={detail.classStatus} />
+                </p>
               </div>
             }
           />
-          <DataTable columns={COLUMNS} rows={detail.topics} />
+          <DataTable columns={columns} rows={detail.topics} />
         </div>
       </div>
     </AdminLayout>

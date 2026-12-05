@@ -14,12 +14,12 @@ function DateItem({ icon, label, value }) {
 
 function SubjectHeading({ subject, status, statusClass }) {
   return (
-    <div className="flex items-center justify-between mb-3">
+    <div className="flex items-center justify-between gap-3 mb-3">
       <div className="flex flex-col">
         <span className="text-white text-[15px] font-bold">{subject.name}</span>
         <span className="text-gray-75 text-[12px]">{subject.level}</span>
       </div>
-      <span className={`w-[150px] inline-flex items-center justify-center px-2 py-2 font-medium rounded-full ${statusClass}`}>
+      <span className={`w-[150px] shrink-0 inline-flex items-center justify-center px-2 py-2 font-medium rounded-full ${statusClass}`}>
         {status}
       </span>
     </div>
@@ -34,19 +34,19 @@ function ActiveSubject({ subject, last }) {
         <span className="text-gray-275">Tutor:</span>
         <span className="text-white">{subject.tutor}</span>
       </div>
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col lg:flex-row gap-5 lg:justify-between lg:items-center">
         <div>
-          <div className="flex items-center gap-8 mb-2">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 mb-2">
             <DateItem icon="/assets/icons/calendar.svg" label="Start Date:" value={subject.startDate} />
             <DateItem icon="/assets/icons/calendar.svg" label="End Date:" value={subject.endDate} />
           </div>
           <DateItem icon="/assets/icons/replay.svg" label="Replay Access:" value={subject.replayAccess} />
         </div>
-        <div className="flex flex-col items-end justify-end">
+        <div className="flex flex-col lg:items-end justify-end">
           <span className="text-white text-[15px] mb-3">Progress: {subject.progress}%</span>
           <Link
             to="/student/subject-details"
-            className="bg-gray-50 hover:bg-gray-200 rounded-full text-center text-sm px-5 py-3 w-[195px]"
+            className="bg-gray-50 hover:bg-gray-200 rounded-full text-center text-sm px-5 py-3 w-full lg:w-[195px] cursor-pointer"
           >
             <span className="text-black text-[16px] font-semibold">View More</span>
           </Link>
@@ -63,7 +63,7 @@ function ExpiredSubject({ subject, last }) {
       <DateItem icon="/assets/icons/calendar.svg" label="Expired Date:" value={subject.expiredDate} />
       <Link
         to="/student/enrolment"
-        className="bg-gray-50 hover:bg-gray-200 rounded-full text-center text-sm px-5 py-3 w-full"
+        className="bg-gray-50 hover:bg-gray-200 rounded-full text-center text-sm px-5 py-3 w-full cursor-pointer"
       >
         <span className="text-black text-[16px] font-semibold">Renew Now</span>
       </Link>
@@ -73,14 +73,14 @@ function ExpiredSubject({ subject, last }) {
 
 export default function EnrolledSubjectsSection() {
   return (
-    <div className="w-full pt-10">
+    <div className="w-full pt-10 pb-10">
       <div className="grid grid-cols-12">
         <div className="col-span-12">
           <SectionTitle icon="/assets/icons/books.svg">Subjects Enrolled</SectionTitle>
           <div className="grid grid-cols-12 gap-5">
             <div className="col-span-12 lg:col-span-7">
-              <div className="h-[60vh] lg:h-[90vh] overflow-y-auto bg-gray-975 rounded-[21px]">
-                <div className="flex flex-col gap-5 p-10">
+              <div className="max-h-[90vh] overflow-y-auto bg-gray-975 rounded-[21px]">
+                <div className="flex flex-col gap-5 p-6 sm:p-10">
                   {activeSubjects.map((subject, index) => (
                     <ActiveSubject key={subject.id} subject={subject} last={index === activeSubjects.length - 1} />
                   ))}
@@ -88,8 +88,8 @@ export default function EnrolledSubjectsSection() {
               </div>
             </div>
             <div className="col-span-12 lg:col-span-5">
-              <div className="h-[90vh] overflow-y-auto border-2 border-red-100 rounded-[21px]">
-                <div className="flex flex-col gap-5 p-10 h-full">
+              <div className="max-h-[90vh] overflow-y-auto border-2 border-red-100 rounded-[21px]">
+                <div className="flex flex-col gap-5 p-6 sm:p-10">
                   {expiredSubjects.map((subject, index) => (
                     <ExpiredSubject key={subject.id} subject={subject} last={index === expiredSubjects.length - 1} />
                   ))}

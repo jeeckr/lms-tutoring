@@ -5,23 +5,33 @@ import ReplayVideoModal from '../ReplayVideoModal.jsx'
 import { dashboardReplays } from '@/data/student.js'
 
 export default function ReplayVideosSection() {
-  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(null)
 
   return (
-    <section className="col-span-12 md:col-span-12 lg:col-span-4">
+    <section className="col-span-12 lg:col-span-4">
       <SectionTitle icon="/assets/icons/replay.svg">Replay Videos</SectionTitle>
-      <div className="h-[70vh] lg:h-[135vh] overflow-y-auto">
-        <div className="space-y-6 pr-4">
-          {dashboardReplays.map((video) => (
-            <ReplayTile
-              key={video.id}
-              label={video.soon ? 'Replay Available Soon' : undefined}
-              onClick={() => setOpen(true)}
-            />
+      <div>
+        <div className="space-y-8 pr-4">
+          {dashboardReplays.slice(0, 3).map((video) => (
+            <div key={video.id} className="flex flex-col gap-3">
+              <ReplayTile
+                label={video.soon ? 'Replay Available Soon' : undefined}
+                onClick={() => setActive(video)}
+              />
+              <div className="px-2">
+                <span className="block text-white text-[15px] truncate">{video.subject}: {video.topic}</span>
+                <span className="text-gray-200 text-[12px]">{video.tutor} · {video.date}</span>
+              </div>
+            </div>
           ))}
         </div>
       </div>
-      <ReplayVideoModal open={open} onClose={() => setOpen(false)} />
+      <ReplayVideoModal
+        open={Boolean(active)}
+        onClose={() => setActive(null)}
+        subject={active?.subject}
+        topic={active?.topic}
+      />
     </section>
   )
 }

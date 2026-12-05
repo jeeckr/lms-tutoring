@@ -9,9 +9,9 @@ import QuickStudySection from '@/components/student/subject/QuickStudySection.js
 export default function MySubjectPage() {
   return (
     <StudentShell title="My Subject" parent="Student Log" current="My Subject">
-      <div className="pt-10">
+      <div className="pt-10 pb-10">
         <SectionTitle icon="/assets/icons/toga.svg">My Subjects</SectionTitle>
-        <div className="grid grid-cols-12 gap-10">
+        <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
           <LiveClassCard />
           <ClassCalendarPanel />
         </div>

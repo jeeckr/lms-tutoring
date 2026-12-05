@@ -1,13 +1,14 @@
 import SearchBox from './SearchBox.jsx'
 
-// Search box + table area used under every list heading.
-export default function ListSection({ query, onQueryChange, children }) {
+// Search box (+ optional filter control) and table area used under every list heading.
+export default function ListSection({ query, onQueryChange, filters, children }) {
   return (
-    <div className="space-y-10 divide-y divide-gray-200">
-      <div className="space-y-5">
+    <div className="space-y-6 pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <SearchBox value={query} onChange={onQueryChange} />
-        {children}
+        {filters}
       </div>
+      {children}
     </div>
   )
 }

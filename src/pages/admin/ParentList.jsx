@@ -5,7 +5,7 @@ import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SearchableDataTable from '@/components/admin/SearchableDataTable.jsx'
 import StatusText from '@/components/admin/StatusText.jsx'
-import { parents } from '@/data/admin.js'
+import { dashboardStats, parents } from '@/data/admin.js'
 
 const COLUMNS = [
   { header: 'No', render: (_row, i) => i + 1 },
@@ -31,12 +31,12 @@ export default function ParentList() {
       <PageHeading title="User Management">
         <ListToolbar
           title="Parents Lists"
-          count="1,234  Parents"
+          count={`${dashboardStats.parents} Parents`}
           actionLabel="Add New Parent"
           actionTo="/admin/users/parents/new"
         />
       </PageHeading>
-      <SearchableDataTable columns={COLUMNS} rows={parents} />
+      <SearchableDataTable columns={COLUMNS} rows={parents} filterKey="status" filterLabel="Filter by status" />
     </AdminLayout>
   )
 }

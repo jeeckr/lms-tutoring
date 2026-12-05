@@ -4,8 +4,8 @@ import QuizSetupForm from '@/components/tutor/QuizSetupForm.jsx'
 import QuizQuestionsStep from '@/components/tutor/QuizQuestionsStep.jsx'
 import QuizPreviewStep from '@/components/tutor/QuizPreviewStep.jsx'
 import SuccessModal from '@/components/tutor/SuccessModal.jsx'
-import { syncQuestions } from '@/components/tutor/quizModel.js'
-import { emptyQuizSetup, filledQuizSetup, tutorHome } from '@/data/tutor.js'
+import { hydrateQuestions, syncQuestions } from '@/components/tutor/quizModel.js'
+import { emptyQuizSetup, filledQuizSetup, sampleQuiz, tutorHome } from '@/data/tutor.js'
 
 const crumbs = {
   setup: { current: 'Create Quizzes' },
@@ -23,7 +23,7 @@ const savedMessages = {
 export default function CreateQuizPage({ editing = false }) {
   const [step, setStep] = useState('setup')
   const [setup, setSetup] = useState(editing ? filledQuizSetup : emptyQuizSetup)
-  const [questions, setQuestions] = useState([])
+  const [questions, setQuestions] = useState(editing ? hydrateQuestions(sampleQuiz) : [])
   const [saved, setSaved] = useState(null)
 
   const goToQuestions = () => {

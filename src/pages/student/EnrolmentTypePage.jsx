@@ -5,7 +5,7 @@ import { subscriptionTypes } from '@/data/student.js'
 export default function EnrolmentTypePage() {
   return (
     <StudentShell title="Subject Enrollment" parent="My Profile" current="Subject Enrolment">
-      <div className="pt-10">
+      <div className="pt-10 pb-10">
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
             <img src="/assets/icons/books.svg" alt="" className="size-6" />

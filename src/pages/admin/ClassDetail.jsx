@@ -8,14 +8,13 @@ import IconAction from '@/components/admin/IconAction.jsx'
 import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SectionHeading from '@/components/admin/SectionHeading.jsx'
+import StatusText from '@/components/admin/StatusText.jsx'
 import SubscriptionOverview from '@/components/admin/SubscriptionOverview.jsx'
 import SummaryCard, { SummaryDivider, SummaryRow, SummaryStatus } from '@/components/admin/SummaryCard.jsx'
-import { classDetail, classes, findById } from '@/data/admin.js'
+import { getClassDetail } from '@/data/admin.js'
 
-export default function ClassDetail() {
-  const { classId } = useParams()
-  const subject = findById(classes, classId)
-  const [sessions, setSessions] = useState(classDetail.sessions)
+function ClassView({ detail }) {
+  const [sessions, setSessions] = useState(detail.sessions)
   const [toDelete, setToDelete] = useState(null)
 
   const columns = [
@@ -25,12 +24,12 @@ export default function ClassDetail() {
     { header: 'Latest Topic', key: 'topic' },
     { header: 'Date', key: 'date' },
     { header: 'Time', key: 'time' },
-    { header: 'Status', key: 'status' },
+    { header: 'Status', render: (row) => <StatusText status={row.status} /> },
     {
       header: 'Action',
       render: (row) => (
         <RowActions>
-          <IconAction icon="pencil" label="Edit" to={`/admin/classes/${subject.id}/edit`} />
+          <IconAction icon="pencil" label="Edit" to={`/admin/classes/${detail.id}/edit`} />
           <IconAction icon="trash" label="Delete" onClick={() => setToDelete(row)} />
         </RowActions>
       ),
@@ -43,24 +42,21 @@ export default function ClassDetail() {
   }
 
   return (
-    <AdminLayout>
-      <PageHeading title="Classes">
-        <BackHeader to="/admin/classes" title="View Classes" />
-      </PageHeading>
+    <>
       <div className="space-y-10">
         <SummaryCard>
-          <SummaryRow icon="user-black" label="Tutor Name">
-            {classDetail.tutor}
+          <SummaryRow image={detail.tutor.photo} label="Tutor Name">
+            {detail.tutor.name}
           </SummaryRow>
-          <SummaryRow label="Subject">{subject.subject}</SummaryRow>
+          <SummaryRow label="Subject">{detail.subject}</SummaryRow>
           <SummaryDivider />
-          <SummaryStatus status={classDetail.status} />
+          <SummaryStatus status={detail.status} />
         </SummaryCard>
 
-        <SubscriptionOverview info={classDetail.subscriptionInfo} subjects={classDetail.subjectsCovered} />
+        <SubscriptionOverview info={detail.info} subjects={detail.covered} coveredTitle="Topics Covered" coveredUnit="Topics" />
 
         <div className="space-y-5">
-          <SectionHeading title="Classes Lists" titleClassName="text-gray-100 font-[600]" />
+          <SectionHeading title="Classes Lists" subtitle={`${sessions.length} sessions`} titleClassName="text-gray-100 font-[600]" />
           <DataTable columns={columns} rows={sessions} />
         </div>
       </div>
@@ -74,6 +70,19 @@ export default function ClassDetail() {
         onConfirm={confirmDelete}
         onClose={() => setToDelete(null)}
       />
+    </>
+  )
+}
+
+export default function ClassDetail() {
+  const { classId } = useParams()
+  const detail = getClassDetail(classId)
+  return (
+    <AdminLayout>
+      <PageHeading title="Classes">
+        <BackHeader to="/admin/classes" title="View Classes" />
+      </PageHeading>
+      <ClassView key={detail.id} detail={detail} />
     </AdminLayout>
   )
 }

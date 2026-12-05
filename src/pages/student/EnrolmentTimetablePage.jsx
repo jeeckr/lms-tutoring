@@ -2,16 +2,17 @@ import { Link, useLocation } from 'react-router-dom'
 import StudentShell from '@/components/student/StudentShell.jsx'
 import BackButton from '@/components/student/BackButton.jsx'
 import WeekTimetable from '@/components/student/enrolment/WeekTimetable.jsx'
-import { timetableEvents } from '@/data/student.js'
+import { defaultTimetableGroups } from '@/data/student.js'
 
 export default function EnrolmentTimetablePage() {
   const { state } = useLocation()
-  const classes = state?.classes || timetableEvents.length
+  const groups = state?.groups?.length ? state.groups : defaultTimetableGroups
+  const subjects = new Set(groups.map((group) => group.subject)).size
 
   return (
     <StudentShell title="Subject Enrollment" parent="My Profile" current="Subject Enrolment">
-      <div className="pt-10">
-        <div className="grid grid-cols-12 gap-10 mb-10">
+      <div className="pt-10 pb-10">
+        <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
           <div className="col-span-12">
             <div className="flex flex-col lg:flex-row justify-between gap-10">
               <div className="flex items-center gap-10">
@@ -25,8 +26,8 @@ export default function EnrolmentTimetablePage() {
               </div>
               <div className="flex flex-col lg:items-end">
                 <div className="text-[#868484] mb-5">
-                  <span className="mr-10">Subject: 1</span>
-                  <span>Classes: {classes}</span>
+                  <span className="mr-10">Subject: {subjects}</span>
+                  <span>Classes: {groups.length}</span>
                 </div>
                 <Link
                   to="/student/enrolment/summary"
@@ -38,7 +39,7 @@ export default function EnrolmentTimetablePage() {
             </div>
           </div>
           <div className="col-span-12">
-            <WeekTimetable />
+            <WeekTimetable groups={groups} />
           </div>
         </div>
       </div>

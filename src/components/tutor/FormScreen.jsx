@@ -9,15 +9,15 @@ export function FormCol({ span = 'full', children }) {
 // Back heading, subject cover on the left and the form fields (12 col grid) on the right.
 export default function FormScreen({ backTo, title, children }) {
   return (
-    <div className="space-y-10 divide-y divide-zinc-700">
-      <div className="w-full pt-10">
+    <div className="divide-y divide-zinc-700">
+      <div className="w-full py-10">
         <BackHeading to={backTo} title={title} />
         <div className="grid grid-cols-12 gap-5">
           <div className="col-span-12 lg:col-span-2">
             <SubjectBanner />
           </div>
           <div className="col-span-12 lg:col-span-10">
-            <div className="grid grid-cols-12 gap-10">{children}</div>
+            <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">{children}</div>
           </div>
         </div>
       </div>

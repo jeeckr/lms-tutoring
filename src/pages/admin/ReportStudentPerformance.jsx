@@ -13,5 +13,5 @@ const COLUMNS = [
 ]
 
 export default function ReportStudentPerformance() {
-  return <ReportTablePage title="Student Performance" columns={COLUMNS} rows={studentPerformanceRows} />
+  return <ReportTablePage title="Student Performance" columns={COLUMNS} rows={studentPerformanceRows} filterKey="subject" filterLabel="Filter by subject" />
 }

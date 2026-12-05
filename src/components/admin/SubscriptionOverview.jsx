@@ -1,11 +1,11 @@
 // "Subscription Info" key/value table next to the "Subjects Covered" list.
-export default function SubscriptionOverview({ info, subjects }) {
+export default function SubscriptionOverview({ info, subjects, infoTitle = 'Subscription Info', coveredTitle = 'Subjects Covered', coveredUnit = 'Subjects' }) {
   return (
     <div className="grid grid-cols-12 gap-5">
       <div className="col-span-12 lg:col-span-8">
         <div className="space-y-5 h-full">
           <div>
-            <h6 className="text-gray-100 font-[600]">Subscription Info</h6>
+            <h6 className="text-gray-100 font-[600]">{infoTitle}</h6>
           </div>
           <div className="rounded-[16px] border border-[#424242] overflow-hidden">
             <div className="grid grid-cols-12 text-sm">
@@ -18,7 +18,7 @@ export default function SubscriptionOverview({ info, subjects }) {
                     >
                       {label}
                     </div>
-                    <div className={`col-span-7 px-5 py-4 ${border}`}>{value}</div>
+                    <div className={`col-span-7 px-5 py-4 break-words ${border}`}>{value}</div>
                   </div>
                 )
               })}
@@ -28,9 +28,9 @@ export default function SubscriptionOverview({ info, subjects }) {
       </div>
       <div className="col-span-12 lg:col-span-4">
         <div className="space-y-5">
-          <div className="flex items-center justify-between mb-3">
-            <h6 className="text-gray-100 font-[600]">Subjects Covered</h6>
-            <span className="text-gray-910 text-sm">{subjects.length} Subjects</span>
+          <div className="flex items-center justify-between">
+            <h6 className="text-gray-100 font-[600]">{coveredTitle}</h6>
+            <span className="text-[#8a8a8a] text-sm">{subjects.length} {coveredUnit}</span>
           </div>
           <div className="rounded-[16px] bg-[#1A1A1A] border border-[#2A2A2A] p-5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
             <ul className="space-y-4 text-gray-100 text-sm">

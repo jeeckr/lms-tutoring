@@ -5,6 +5,7 @@ import ListToolbar from '@/components/admin/ListToolbar.jsx'
 import PageHeading from '@/components/admin/PageHeading.jsx'
 import RowActions from '@/components/admin/RowActions.jsx'
 import SearchableDataTable from '@/components/admin/SearchableDataTable.jsx'
+import StatusText from '@/components/admin/StatusText.jsx'
 import TicketModal from '@/components/admin/TicketModal.jsx'
 import { tickets } from '@/data/admin.js'
 
@@ -17,8 +18,8 @@ export default function CustomerSupport() {
     { header: 'User Name', key: 'user' },
     { header: 'User Type', key: 'userType' },
     { header: 'Category', key: 'category' },
-    { header: 'Priority', key: 'priority' },
-    { header: 'Status', key: 'status' },
+    { header: 'Priority', render: (row) => <StatusText status={row.priority} />, key: 'priority' },
+    { header: 'Status', render: (row) => <StatusText status={row.status} />, key: 'status' },
     { header: 'Created On', key: 'createdOn' },
     {
       header: 'Action',
@@ -33,9 +34,9 @@ export default function CustomerSupport() {
   return (
     <AdminLayout>
       <PageHeading title="Customer Support">
-        <ListToolbar title="Ticket List" count="1,234 Tickets" />
+        <ListToolbar title="Ticket List" count={`${tickets.length} Tickets`} />
       </PageHeading>
-      <SearchableDataTable columns={columns} rows={tickets} />
+      <SearchableDataTable columns={columns} rows={tickets} filterKey="status" filterLabel="Filter by ticket status" />
       <TicketModal ticket={selected} onClose={() => setSelected(null)} />
     </AdminLayout>
   )

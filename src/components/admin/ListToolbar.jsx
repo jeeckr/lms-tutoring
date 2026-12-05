@@ -6,7 +6,7 @@ export default function ListToolbar({ title, count, actionLabel, actionTo }) {
     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div>
         <h6 className="font-[600]">{title}</h6>
-        <p className="text-gray-910">{count}</p>
+        <p className="text-[#8a8a8a]">{count}</p>
       </div>
       {actionLabel && (
         <Button to={actionTo} className="w-full lg:w-[200px]">

@@ -15,12 +15,13 @@ import { materialTutors } from '@/data/admin.js'
 export default function MaterialList({ kind }) {
   const config = MATERIAL_KINDS[kind]
   const { query, setQuery, filtered } = useSearch(materialTutors)
+  const total = materialTutors.reduce((sum, entry) => sum + entry.groups.reduce((n, g) => n + g[config.countKey], 0), 0)
   const headers = ['No', 'Tutor Name', 'Subject', 'Group Class', config.uploadColumn, 'Action']
 
   return (
     <AdminLayout>
       <PageHeading title="Study Materials">
-        <ListToolbar title={config.listTitle} count={config.countLabel} />
+        <ListToolbar title={config.listTitle} count={`${total} ${config.unit}`} />
       </PageHeading>
       <ListSection query={query} onQueryChange={setQuery}>
         <TableShell headers={headers}>

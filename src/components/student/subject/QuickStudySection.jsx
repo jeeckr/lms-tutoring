@@ -4,16 +4,12 @@ import { quickStudy } from '@/data/student.js'
 
 export default function QuickStudySection() {
   return (
-    <div className="pt-10">
-      <div className="grid grid-cols-12">
-        <div className="col-span-12">
-          <SectionTitle icon="/assets/icons/slideshow.svg">Quick Study</SectionTitle>
-          <div className="grid grid-cols-12 gap-5">
-            {quickStudy.map((item) => (
-              <ClassThumbCard key={item.id} item={item} className="col-span-6 lg:col-span-2" />
-            ))}
-          </div>
-        </div>
+    <div className="pt-10 pb-10">
+      <SectionTitle icon="/assets/icons/slideshow.svg">Quick Study</SectionTitle>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+        {quickStudy.map((item) => (
+          <ClassThumbCard key={item.id} item={item} to="/student/my-subject/replay-class" />
+        ))}
       </div>
     </div>
   )

@@ -1,12 +1,13 @@
 // Bordered table with the admin header row. Rows are passed as children (<Tr>...).
+// `headers` can be strings or elements (sortable headers).
 export default function TableShell({ headers, children }) {
   return (
     <div className="overflow-x-auto border border-[#424242] rounded-[12px] mb-10">
-      <table className="min-w-full border border-[#424242] rounded-[12px] overflow-hidden text-sm text-left">
+      <table className="min-w-full border-collapse text-sm text-left">
         <thead className="bg-gray-800 text-gray-200">
           <tr>
             {headers.map((header, i) => (
-              <th key={`${header}-${i}`} className="p-4 border border-[#424242]">
+              <th key={i} className="px-3 py-4 xl:px-4 border border-[#424242] font-semibold align-middle">
                 {header}
               </th>
             ))}

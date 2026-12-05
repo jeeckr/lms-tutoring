@@ -20,13 +20,13 @@ export default function QuizQuestionsStep({ setup, questions, onChange, onBack, 
           onRemove={questions.length > 1 ? () => remove(question.id) : undefined}
         />
       ))}
-      <div className="grid grid-cols-12 gap-10">
+      <div className="grid grid-cols-12 gap-y-10 lg:gap-x-10">
         <div className="col-span-12 lg:col-span-2" />
         <div className="col-span-12 lg:col-span-10 flex flex-col gap-5">
           <button
             type="button"
             onClick={() => onChange([...questions, createQuestion()])}
-            className="border border-white/30 hover:bg-white/10 rounded-full text-sm px-8 py-3 w-full"
+            className="border border-white/30 hover:bg-white/10 rounded-full text-sm px-8 py-3 w-full cursor-pointer"
           >
             <span className="text-white text-[16px] font-semibold">Add Question</span>
           </button>
