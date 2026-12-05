@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+@import './styles/app.css';
+@import 'swiper/css';
+
+@theme {
+  --font-inter: Inter, sans-serif;
+  --font-rethink: 'Rethink Sans', sans-serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --text-xs: 11px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 15px;
+  --text-base--line-height: 22px;
+}
+
+/* Tailwind 4 changed the default border color to currentColor; the original pages (Tailwind 3) expect gray-200. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}

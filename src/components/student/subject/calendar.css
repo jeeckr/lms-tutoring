@@ -1,0 +1,19 @@
+/* FullCalendar v7 theme overrides for the student portal (dark, borderless, compact). */
+.student-calendar {
+  --fc-classic-background: transparent;
+  --fc-classic-foreground: #d4d4d4;
+  --fc-classic-border: #1f1f1f;
+  --fc-classic-strong-border: #1f1f1f;
+  --fc-classic-today: transparent;
+  --fc-classic-highlight: transparent;
+  --fc-classic-faint: transparent;
+  --fc-classic-muted: transparent;
+  --fc-classic-faint-foreground: #444444;
+  --fc-classic-muted-foreground: #9d9d9d;
+  --fc-classic-background-event-opacity: 100%;
+}
+
+.student-calendar--month {
+  --fc-classic-border: transparent;
+  --fc-classic-strong-border: transparent;
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" role="img" aria-label="NovaLearn+ tutoring">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2A2A"/><stop offset="1" stop-color="#6B6B6B"/></linearGradient></defs>
+<path d="M60 205V70h34l62 78V70h34v135h-34l-62-78v78z" fill="url(#g)"/>
+<path d="M262 95h18V77h14v18h18v14h-18v18h-14v-18h-18z" fill="#F8C026"/>
+<text x="180" y="248" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="46" font-weight="600" fill="#0B0B0B">learning</text>
+</svg>
