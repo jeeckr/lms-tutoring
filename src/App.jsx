@@ -13,7 +13,7 @@ export default function App() {
   return (
     <Suspense fallback={<div className="min-h-screen bg-primary" />}>
       <Routes>
-        <Route path="/" element={<Navigate to="/home" replace />} />
+        <Route path="/" element={<Navigate to="/login/email" replace />} />
         {groups.flat().map(({ path, element }) => (
           <Route key={path} path={path} element={element} />
         ))}

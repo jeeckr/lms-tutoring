@@ -52,3 +52,11 @@ export const demoStudent = { name: 'Aisyah Rahman', grade: 'Form 5 (2025)' }
 // Seconds before the verification code can be re-sent.
 export const RESEND_SECONDS = 30
 export const OTP_LENGTH = 6
+
+// Demo accounts shown on the login form. Clicking one fills the form; submitting it opens that role's dashboard.
+export const demoAccounts = [
+  { role: 'Student', email: 'student@example.com', password: 'demo1234', to: '/student/dashboard', icon: 'solar:square-academic-cap-bold' },
+  { role: 'Tutor', email: 'tutor@example.com', password: 'demo1234', to: '/tutor/dashboard', icon: 'solar:presentation-graph-bold' },
+  { role: 'Parent', email: 'parent@example.com', password: 'demo1234', to: '/parent/home', icon: 'solar:users-group-rounded-bold' },
+  { role: 'Admin', email: 'admin@example.com', password: 'demo1234', to: '/admin/dashboard', icon: 'solar:shield-user-bold' },
+]

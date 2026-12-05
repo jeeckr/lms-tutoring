@@ -11,6 +11,12 @@ export default function useForm(initialValues, validate) {
     setErrors((prev) => (prev[name] ? { ...prev, [name]: '' } : prev))
   }
 
+  // Replaces several values at once (e.g. demo account autofill) and clears errors.
+  const setAll = (next) => {
+    setValues((prev) => ({ ...prev, ...next }))
+    setErrors({})
+  }
+
   // Runs validation; returns true when the form can be submitted.
   const check = () => {
     const next = validate(values)
@@ -18,5 +24,5 @@ export default function useForm(initialValues, validate) {
     return !hasErrors(next)
   }
 
-  return { values, errors, setValue, check }
+  return { values, errors, setValue, setAll, check, setErrors }
 }

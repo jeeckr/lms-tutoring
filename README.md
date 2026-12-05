@@ -50,15 +50,17 @@ npm run lint      # cek kode
 
 ## Menjelajah demo
 
-Tidak ada login sungguhan. Form hanya berpindah ke langkah berikutnya, jadi buka rute langsung atau ikuti alurnya:
+Membuka  langsung menampilkan halaman login. Di bawah form ada panel **Demo accounts**: klik salah satu akun
+untuk mengisi email dan password otomatis, lalu tekan **Login** untuk masuk ke dashboard perannya.
 
-| Peran | Titik masuk |
-|---|---|
-| Publik | `/home`, `/login`, `/create-account` |
-| Siswa | `/student/dashboard` |
-| Tutor | `/tutor/dashboard` |
-| Orang tua | `/parent/home` |
-| Admin | `/admin/dashboard` |
+| Peran | Email | Password | Tujuan |
+|---|---|---|---|
+| Siswa | student@example.com | demo1234 |  |
+| Tutor | tutor@example.com | demo1234 |  |
+| Orang tua | parent@example.com | demo1234 |  |
+| Admin | admin@example.com | demo1234 |  |
+
+Kredensial selain akun demo ditolak. Halaman lain (landing , pendaftaran ) tetap bisa dibuka langsung.
 
 ## Struktur proyek
 
