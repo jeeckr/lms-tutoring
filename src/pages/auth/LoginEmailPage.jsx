@@ -26,9 +26,9 @@ export default function LoginEmailPage() {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout footer={false}>
       <div className="w-full">
-        <AuthCard as="form" onSubmit={handleSubmit} noValidate>
+        <AuthCard as="form" onSubmit={handleSubmit} noValidate className="lg:p-12! md:p-8!">
           <h1 className="text-xl md:text-3xl">Log into account</h1>
           <div className="w-full space-y-3 py-3 pt-5">
             <TextField label="Email" type="email" value={values.email} onChange={setValue('email')} error={errors.email} autoComplete="email" />
