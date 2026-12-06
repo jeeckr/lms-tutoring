@@ -88,4 +88,4 @@ docs/          pemetaan halaman asli ke rute dan keputusan penggabungan versi
 ## Deploy
 
 Hasil `npm run build` adalah situs statis di `dist/`. Untuk hosting statis (Netlify, Vercel, GitHub Pages) tambahkan aturan
-fallback agar semua rute diarahkan ke `index.html`; file `netlify.toml` sudah disiapkan untuk Netlify.
+fallback agar semua rute diarahkan ke `index.html`; file `vercel.json` (Vercel) dan `netlify.toml` (Netlify) sudah disiapkan.
